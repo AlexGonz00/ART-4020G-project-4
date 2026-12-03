@@ -3,31 +3,122 @@
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Projects | Alexander Gonzales</title>
+    <meta name="description" content="Portfolio for Alexander Gonzales">
+    <title>Alexander Gonzales | Portfolio</title>
+    
+    <!-- Structural CSS for Slick -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+
     <link rel="stylesheet" href="style.css">
-    <script src="Projects%20_%20Your%20Name_files/script_4P5Y.js" defer="defer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Browser Icon -->
+    <link rel="icon" type="image/png" href="assets/alex_icon.png" sizes="32x32">
   </head>
+  
   <body>
-    <header class="site-header">
-      <a class="site-logo" href="index.html">Alexander Gonzales</a>
-      <nav aria-label="Primary navigation">
-        <a href="projects.html">Projects</a>
-        <a href="about.html">About</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
+    <header class="site-header" data-site-header>
+      <div class="container header-inner">
+        <nav class="site-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#intro">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://github.com/AlexGonz00" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <main class="page">
-      <h1>Projects</h1>
-      <div class="project-grid">
-        <article>
-          <h2>Project Name</h2>
-          <p>Describe the goal, your role, and the result.</p>
-          <button type="button" data-toggle-details="">Show details</button>
-          <p hidden="" data-details="">Explain process, tools, and what changed because of your work.</p>
-        </article>
-      </div>
-    </main>
-  
+    <main>
+      <section class="section tone-secondary" aria-labelledby="background-title">
+        <div class="projects container">
+          <header class="section-head background-section-head reveal">
+            <h1 id="background-title" class="section-title background-section section-title--center">Projects</h1>
+            <p class="lead">Here you can view projects I've developed/contributed to over the years, including programs, digital media and miscellaneous things. They were developed either as a personal project, academic work or work items.</p>
+          </header>
+          
+          <div class="card-grid">
+            <div>
+              <a href="#" class="project-link text-decoration-none">
+                <div class="project-card project-card-clip" style="--thumb: url('assets/images/project_thumbnails/construction_sim.jpg');">
+                  <div class="project-overlay d-flex flex-column">
+                    <h4 class="accent">VR Construction Management</h4>
+                    <div class="d-flex gap-3">
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
 
+            <div>
+              <a href="#" class="project-link text-decoration-none">
+                <div class="project-card project-card-clip" style="--thumb: url('assets/images/project_thumbnails/putt_putt_park.jpg');">
+                  <div class="project-overlay d-flex flex-column">
+                    <h4 class="accent">Putt Putt Park</h4>
+                    <div class="d-flex gap-3">
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div>
+              <a href="#" class="project-link text-decoration-none">
+                <div class="project-card project-card-clip" style="--thumb: url('assets/images/project_thumbnails/solsticer.jpg');">
+                  <div class="project-overlay d-flex flex-column">
+                    <h4 class="accent">Solsticer</h4>
+                    <div class="d-flex gap-3">
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            
+            <div>
+              <a href="#" class="project-link text-decoration-none">
+                <div class="project-card project-card-clip" style="--thumb: url('assets/images/project_thumbnails/terrarian_navigation.jpg');">
+                  <div class="project-overlay d-flex flex-column">
+                    <h4 class="accent">Dynamic Terrain Navigation</h4>
+                    <div class="d-flex gap-3">
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+     <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p><a class="link" href="mailto:agonzales98769@gmail.com">agonzales98769@gmail.com</a></p>
+          <ul class="social">
+            <li><a class="accent" target="_blank" href="https://www.linkedin.com/in/alex-g-gonzales/">
+                <i class="fab fa-linkedin fa-2x"></i>
+              </a>
+            </li>
+            <li><a class="accent" target="_blank" style="text-decoration: none;" href="https://github.com/AlexGonz00">
+                <i class="fab fa-github fa-2x"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-credits">
+          <p>Website by Alex Gonzales, available on <a class="link" href="https://github.com/AlexGonz00/ART-4020G-project-4" target="_blank" rel="noopener">GitHub</a></p>
+          <p>Icons provided by <a class="link" href="https://www.svgrepo.com" target="_blank" rel="noopener">SVG Repo</a></p>
+        </div>
+      </div>
+    </footer>
+  
+    <!-- Stuff for slick -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
 </body></html>
