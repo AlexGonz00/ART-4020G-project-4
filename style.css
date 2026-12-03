@@ -1,3 +1,16 @@
+:root {
+  --dark: #263A29;
+  --dark-deep: #1B2A1D;
+  --secondary: #41644A;
+  --light: #AED4AB;
+  --primary: #E86A33;
+  --accent-text: #F4895B;
+  --text: #F2E3DB;
+
+  --gutter: 1rem;
+  --max: 72rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -22,6 +35,11 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
 }
 
 .site-header {
@@ -73,12 +91,127 @@ ul {
   display: none;
 }
 
-.hero,
-.page {
-  margin-inline: auto;
-  max-width: 1100px;
-  padding: 4rem 1rem;
+/* Hero stuff */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--dark-deep);
+  color: var(--text);
 }
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slides .slick-list, .hero-slides .slick-track {
+  height: 100%;
+}
+
+.hero-slide {
+  position: relative;
+  height: 100%;
+  margin: 0;
+}
+
+.hero-slides:not(.slick-initialized) .hero-slide:not(:first-child) {
+  display: none;
+}
+
+.hero-slide picture, .hero-slide video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide img, .hero-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide video {
+  opacity: 0;
+  transition:
+  opacity 0.6s;
+}
+
+.hero-slide video.is-playing {
+  opacity: 1;
+}
+
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.hero-slide figcaption {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: 5.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  min-height: inherit;
+  padding: 6rem var(--gutter) 6rem;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.75rem, 9vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.hero-tagline {
+  font-size: clamp(1.125rem, 3.5vw, 1.75rem);
+  margin: 0;
+}
+
+.hero-tagline::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin: 1rem auto;
+  background: var(--primary);
+}
+
+.hero-controls {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero.is-ready .hero-controls {
+  display: flex;
+}
+
+.hero-arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.curve { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; height: clamp(1.25rem, 4vw, 3rem); fill: var(--secondary); pointer-events: none; }
 
 .project-grid {
   display: grid;
