@@ -6,6 +6,8 @@
   --primary: #E86A33;
   --accent-text: #F4895B;
   --text: #F2E3DB;
+  --focus: #FFD166;
+  --error: #FFB4A6;
 
   --gutter: 1rem;
   --max: 72rem;
@@ -646,6 +648,131 @@ ul {
 .skill-name {
   font-weight: 600;
 }
+
+#skills .container {
+  padding-bottom: 2em;
+}
+
+#contact {
+  background-color: var(--dark-deep);
+}
+
+#contact .container {
+  padding-top: 3em;
+}
+
+/* Contact section */
+.contact-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.form {
+  width: 100%;
+  max-width: 38rem;
+}
+
+.field {
+  margin-bottom:
+  1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom:
+  0.375rem;
+  font-weight: 600;
+}
+
+.field input, .field textarea {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--light);
+  border-radius: 0.5rem;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.field input:focus-visible, .field textarea:focus-visible {
+  outline-offset: 2px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  min-height: 1.25rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--error);
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+@media (min-width: 62em) {
+  .contact-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+  }
+}
+
+.contact-pic {
+  position: relative;
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  background: none;
+  width: 200px;
+  height: 200px;
+  margin: 2.5rem auto;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.contact-pic::after {
+  background: none;
+}
+
+.contact-pic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/images/alex_pic_dapper.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 992px) {
+  .contact-pic {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* Footer */
+.site-footer { background: var(--dark-deep); padding-block: 2rem; color: #c4cfc2; font-size: 0.9375rem; }
+.site-footer a { --link: var(--light); }
+.footer-grid { display: grid; gap: 1.5rem; }
+.footer-grid p { margin-bottom: 0.25rem; }
+.social { display: flex; gap: 1rem; }
+.social a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (min-width: 48em) { .footer-grid { grid-template-columns: 1fr 1fr; align-items: end; } .footer-credits { text-align: right; } }
 
 .project-grid {
   display: grid;

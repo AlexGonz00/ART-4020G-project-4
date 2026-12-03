@@ -8,7 +8,9 @@
     
     <!-- Structural CSS for Slick -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Browser Icon -->
     <link rel="icon" type="image/png" href="assets/alex_icon.png" sizes="32x32">
@@ -20,7 +22,7 @@
         <nav class="site-nav">
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#intro">About</a></li>
             <li><a href="index.html">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="https://github.com/AlexGonz00" target="_blank" rel="noopener">GitHub</a></li>
@@ -434,9 +436,74 @@
             </li>
           </ul>
         </div>
+
+        <svg class="curve curve-bottom" viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M 0 0 C 20 3, 80 3, 100 0 L 100 10 L 0 10 L 0 0"></path>
+        </svg>
       </section>
 
+      <section id="contact" class="section tone-dark" aria-labelledby="contact-title">
+        <svg class="curve curve-top" viewBox="0 0 100 4">
+            <path d=" M 0 0 C 20 3, 80 3, 100 0 L 100 0 L 0 0 "></path>
+        </svg>
+
+        <div class="container">
+
+          <header class="section-head reveal">
+            <h2 id="contact-title" class="section-title section-title--center">Contact</h2>
+            <p class="lead">I'm always seeking new and exciting opportunities in software development. Feel free to reach out if you have any projects in mind, or just to say hello!</p>
+          </header>
+
+          <div class="contact-grid">
+            <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-contact-form>
+              <div class="field">
+                <label for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+                <p class="field-error" id="f-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error">
+                <p class="field-error" id="f-email-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-message">Message</label>
+                <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-error"></textarea>
+                <p class="field-error" id="f-message-error"></p>
+              </div>
+              <button class="btn btn--primary" type="submit">Send message</button>
+              <p class="form-status" role="status" data-form-status></p>
+            </form>
+
+            <!-- Contact Profile Pic-->
+            <div class="contact-pic"></div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Footer -->
+     <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p><a class="link" href="mailto:hello@example.com">hello@example.com</a></p>
+          <ul class="social">
+            <li><a class="accent" target="_blank" href="https://www.linkedin.com/in/alex-g-gonzales/">
+                <i class="fab fa-linkedin fa-2x"></i>
+              </a>
+            </li>
+            <li><a class="accent" target="_blank" style="text-decoration: none;" href="https://github.com/AlexGonz00">
+                <i class="fab fa-github fa-2x"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-credits">
+          <p>Website by Alex Gonzales, available on <a class="link" href="https://github.com/AlexGonz00/online-portfolio-2025" target="_blank" rel="noopener">GitHub</a></p>
+          <p>Icons provided by <a class="link" href="https://www.svgrepo.com" target="_blank" rel="noopener">SVG Repo</a></p>
+        </div>
+      </div>
+    </footer>
   
     <!-- Stuff for slick -->
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
