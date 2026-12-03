@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   color: #17201a;
   font-family: system-ui, sans-serif;
@@ -9,20 +13,64 @@ body {
   margin: 0;
 }
 
-.site-header {
-  align-items: center;
-  border-bottom: 1px solid #d9e5dc;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: space-between;
-  padding: 1rem;
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
 }
 
-.site-header nav {
+/* Remove list indent */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.site-header.is-scrolled {
+  background: rgba(27, 42, 29, 0.9);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.header-inner {
   display: flex;
+  align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  min-height: 4rem;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1rem;
+  color: #F2E3DB;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 0.34em;
+  text-decoration-thickness: 4px;
+  text-decoration-color: transparent;
+  transition: transform ease 0.3s, color ease 0.3s, text-decoration-color ease 0.3s;
+}
+
+.site-nav a:hover {
+  transform: scale(1.05);
+  color: #AED4AB;
+  text-decoration: underline;
+  text-decoration-color: #E86A33;
+}
+
+.nav-toggle {
+  display: none;
 }
 
 .hero,
