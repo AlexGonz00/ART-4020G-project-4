@@ -42,6 +42,48 @@ ul {
   margin-inline: auto;
 }
 
+.btn, .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 10em;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn--primary { background: var(--primary);
+  color: var(--dark-deep);
+}
+.btn--primary:hover {
+  background: var(--accent-text);
+}
+
+.btn--ghost, .icon-btn {
+  background: rgba(20, 32, 22, 0.72);
+  color: var(--text);
+  border-color: var(--text);
+}
+.btn--ghost:hover, .icon-btn:hover {
+  border-color: var(--light);
+  color: var(--light);
+}
+
+.icon-btn {
+  min-width: 2.75rem;
+  padding: 0.5rem;
+}
+.icon-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -152,21 +194,42 @@ ul {
 
 .hero-slide figcaption {
   position: absolute;
-  z-index: 2;
-  left: var(--gutter);
-  bottom: 5.5rem;
-  font-size: 0.9375rem;
+  z-index: 8;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2 * var(--gutter));
+  text-align: center;
+  font-size: 0.9rem;
   font-weight: 600;
+}
+
+.hero-slide figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+
+.hero-slide figcaption a:hover {
+  color: var(--light);
+}
+
+.hero-slide figcaption a:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 4px;
 }
 
 .hero-content {
   position: relative;
   z-index: 3;
   min-height: inherit;
-  padding: 6rem var(--gutter) 6rem;
+  padding: 6rem var(--gutter) + 3rem;
   display: grid;
   place-content: center;
   text-align: center;
+  pointer-events: none;
 }
 
 .hero-content h1 {
@@ -193,22 +256,27 @@ ul {
 .hero-controls {
   display: none;
   position: absolute;
+  inset: 0;
   z-index: 4;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: 2.5rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  pointer-events: none;
 }
 
 .hero.is-ready .hero-controls {
-  display: flex;
+  display: block;
 }
 
-.hero-arrows {
-  display: flex;
-  gap: 0.5rem;
+.hero-controls .icon-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.hero-controls [data-hero-prev] {
+  left: var(--gutter);
+}
+.hero-controls [data-hero-next] {
+  right: var(--gutter);
 }
 
 .curve { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; height: clamp(1.25rem, 4vw, 3rem); fill: var(--secondary); pointer-events: none; }
